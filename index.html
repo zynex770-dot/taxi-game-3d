@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e1014">
+<title>TAXI GAME 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="loading"><div class="spin"></div><p>Building the city…</p></div>
+
+<div id="hud" class="hidden">
+  <div class="panel tl">
+    <div class="money">$<b id="money">0</b></div>
+    <div class="sub">Trips completed: <span id="trips">0</span></div>
+    <div class="bar"><i id="hp"></i></div>
+    <div class="sub">Taxi condition</div>
+  </div>
+  <div class="panel mission">
+    <div class="mt" id="mTitle">PICK UP PASSENGER</div>
+    <div class="mx" id="mText"></div>
+    <div class="mm"><span id="mDist"></span><span id="mTime"></span></div>
+  </div>
+  <div class="tr">
+    <button id="bCam" class="ib" title="Switch camera (C)">📷</button>
+    <button id="bMute" class="ib" title="Sound">🔊</button>
+    <button id="bPause" class="ib" title="Pause (Esc)">⏸</button>
+  </div>
+  <div id="compass"><div id="arr">▲</div></div>
+  <div id="speedo"><div id="gauge"><div class="in"><b id="spd">0</b><small>km/h</small></div></div></div>
+  <div id="toast"></div>
+  <div id="flash"></div>
+  <div class="touch">
+    <div class="grp"><button class="tb" data-k="left">◀</button><button class="tb" data-k="right">▶</button></div>
+    <div class="grp"><button class="tb sm" data-k="horn">📢</button><button class="tb" data-k="brake">▼<small>BRAKE</small></button><button class="tb gas" data-k="gas">▲<small>GAS</small></button></div>
+  </div>
+</div>
+
+<div id="menu" class="screen hidden">
+  <div class="card">
+    <div class="logo">TAXI<span>GAME</span><em>3D</em></div>
+    <p class="tag">Pick up passengers. Beat the clock. Don't crash.</p>
+    <button id="bPlay" class="btn primary">▶ START DRIVING</button>
+    <div class="best">Best earnings: $<b id="best">0</b></div>
+    <div class="help">
+      <div><kbd>W</kbd><kbd>↑</kbd> Gas</div><div><kbd>S</kbd><kbd>↓</kbd> Brake / Reverse</div>
+      <div><kbd>A</kbd><kbd>D</kbd><kbd>←</kbd><kbd>→</kbd> Steer</div><div><kbd>Space</kbd> Handbrake</div>
+      <div><kbd>C</kbd> Camera</div><div><kbd>H</kbd> Horn</div>
+      <div><kbd>Esc</kbd> Pause</div><div>📱 On-screen buttons</div>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="card small">
+    <h2>PAUSED</h2>
+    <button id="bResume" class="btn primary">Resume</button>
+    <button id="bRestart1" class="btn">Restart</button>
+    <button id="bMenu1" class="btn">Main menu</button>
+  </div>
+</div>
+
+<div id="over" class="screen hidden">
+  <div class="card small">
+    <h2 class="bad">TAXI WRECKED!</h2>
+    <p>You earned <b>$<span id="oMoney">0</span></b> from <b id="oTrips">0</b> trips.</p>
+    <p class="sub">Best: $<span id="oBest">0</span></p>
+    <button id="bRestart2" class="btn primary">↻ Restart</button>
+    <button id="bMenu2" class="btn">Main menu</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>window.THREE||document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>')</script>
+<script src="game.js"></script>
+</body>
+</html>
